@@ -483,7 +483,7 @@ function App(){
   const newTx=(type,optsExtra={})=>{setSheet('');setModal({kind:'tx',item:{type,value:'',date:now,owner:'Casal',account:data.accounts[0]?.id,method:'Pix',paid:true,...optsExtra}})};
   const catOf=t=>data.cats.find(c=>c.id===t.cat)||{name:'Transferência',icon:'↔️'},end=month+'-31';
 
-  const mine=data.tx.filter(t=>!who||t.owner===who),inM=mine.filter(t=>t.date.startsWith(month)),R=sum(inM,'receita'),D=sum(inM,'despesa'),I=sum(inM,'investimento');
+  const activeWho=who||'Casal'; const mine=data.tx.filter(t=>t.owner===activeWho),inM=mine.filter(t=>t.date.startsWith(month)),R=sum(inM,'receita'),D=sum(inM,'despesa'),I=sum(inM,'investimento');
   const paidBal=balance(data,end,true),forecast=balance(data,end,false),pending=inM.filter(t=>!t.paid&&t.type!=='receita');
   const upcoming=data.tx.filter(t=>!t.paid&&t.date>now&&t.type==='despesa').sort((a,b)=>a.date.localeCompare(b.date));
   const byCat=data.cats.filter(c=>c.type==='despesa').map(c=>({c,v:sum(inM.filter(t=>t.cat===c.id))})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
