@@ -558,7 +558,7 @@ function App(){
     const cfg=getScopeCfg(data.investCfg,invYear,activeScope);
     const annualGoal=cfg.goal||0,monthlyGoal=annualGoal/12,prevBal=cfg.prevBalance||0,yields=cfg.yields||{};
     const yearTx=data.tx
-      .filter(t=>t.type==='investimento'&&t.date.startsWith(String(invYear))&&(activeScope==='Casal'?true:t.owner===activeScope))
+      .filter(t=>t.type==='investimento'&&t.date.startsWith(String(invYear))&&t.owner===activeScope)
       .sort((a,b)=>b.date.localeCompare(a.date));
     const monthlyRows=MONTHS_PT.map((label,i)=>{
       const mm=String(i+1).padStart(2,'0');
@@ -578,7 +578,7 @@ function App(){
 
     const scopeCards=['Casal','Vitória','Lucas'].map(sc=>{
       const scCfg=getScopeCfg(data.investCfg,invYear,sc);
-      const scTx=data.tx.filter(t=>t.type==='investimento'&&t.date.startsWith(String(invYear))&&(sc==='Casal'?true:t.owner===sc));
+      const scTx=data.tx.filter(t=>t.type==='investimento'&&t.date.startsWith(String(invYear))&&t.owner===sc);
       const scInv=sum(scTx);
       const scPct=scCfg.goal>0?(scInv/scCfg.goal)*100:0;
       return {sc,goal:scCfg.goal,inv:scInv,pct:scPct,count:scTx.length};
